@@ -1,0 +1,558 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2908
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fmodern\fcharset0 Courier;}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;}
+{\*\expandedcolortbl;;\cssrgb\c0\c0\c0;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\deftab720
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs26 \cf0 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 <!DOCTYPE html>\
+<html lang="it">\
+<head>\
+<meta charset="utf-8">\
+<meta name="viewport" content="width=device-width, initial-scale=1">\
+<title>SITIAC \'96 Siti web per le attivit\'e0 locali</title>\
+<meta name="description" content="SITIAC realizza siti web semplici, veloci e curati per negozi e attivit\'e0 locali. Paghi solo se, dopo averlo visto finito, decidi di tenerlo.">\
+<link rel="preconnect" href="https://fonts.googleapis.com">\
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">\
+<style>\
+/* ============ COLORI E FONT (cambia qui per cambiare tutto il sito) ============ */\
+:root\{\
+  --carta:#F6F7FB;\
+  --inchiostro:#0F1738;\
+  --cobalto:#2B50F5;\
+  --sole:#FFC631;\
+  --grigio:#5B6482;\
+  --linea:#DDE1EE;\
+  --titoli:'Bricolage Grotesque','Segoe UI',Arial,sans-serif;\
+  --testi:'Instrument Sans','Segoe UI',Arial,sans-serif;\
+\}\
+*\{box-sizing:border-box;margin:0;padding:0\}\
+html\{scroll-behavior:smooth;scroll-padding-top:80px\}\
+body\{font-family:var(--testi);background:var(--carta);color:var(--inchiostro);line-height:1.6;font-size:18px;overflow-x:hidden\}\
+h1,h2,h3\{font-family:var(--titoli);line-height:1.05;letter-spacing:-.02em\}\
+a\{color:inherit\}\
+.wrap\{max-width:1120px;margin:0 auto;padding:0 24px\}\
+section\{padding:110px 0\}\
+h2\{font-size:clamp(34px,5vw,56px);font-weight:800;max-width:16ch\}\
+.intro\{color:var(--grigio);max-width:56ch;margin-top:18px\}\
+:focus-visible\{outline:3px solid var(--sole);outline-offset:3px\}\
+\
+#progress\{position:fixed;top:0;left:0;height:4px;width:0;background:var(--sole);z-index:100\}\
+\
+/* ============ MENU ============ */\
+header\{position:sticky;top:0;z-index:50;background:rgba(246,247,251,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--linea)\}\
+nav\{display:flex;align-items:center;justify-content:space-between;height:68px\}\
+.logo\{font-family:var(--titoli);font-weight:800;font-size:26px;text-decoration:none;letter-spacing:-.03em\}\
+.logo span\{color:var(--cobalto)\}\
+nav ul\{display:flex;gap:28px;list-style:none;align-items:center\}\
+nav ul a\{text-decoration:none;font-size:16px;font-weight:500;color:var(--grigio);transition:color .2s\}\
+nav ul a:hover,nav ul a.attivo\{color:var(--inchiostro)\}\
+.nav-cta\{display:none\}\
+.btn\{display:inline-block;background:var(--cobalto);color:#fff;text-decoration:none;font-weight:600;padding:14px 26px;border-radius:999px;transition:transform .2s,box-shadow .2s;border:0;cursor:pointer;font-size:17px;font-family:var(--testi)\}\
+.btn:hover\{transform:translateY(-3px);box-shadow:0 12px 24px -8px rgba(43,80,245,.55)\}\
+.btn.giallo\{background:var(--sole);color:var(--inchiostro)\}\
+.btn.giallo:hover\{box-shadow:0 12px 24px -8px rgba(255,198,49,.6)\}\
+.btn.vuoto\{background:transparent;color:var(--inchiostro);border:2px solid var(--inchiostro)\}\
+.btn.vuoto:hover\{box-shadow:none;background:var(--inchiostro);color:#fff\}\
+\
+/* ============ HERO ============ */\
+.hero\{padding:70px 0 100px;position:relative;overflow:hidden\}\
+.hero-grid\{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center\}\
+.hero h1\{font-size:clamp(46px,7.4vw,92px);font-weight:800\}\
+.hero h1 .riga\{display:block;overflow:hidden\}\
+.hero h1 .riga i\{display:block;font-style:normal;transform:translateY(105%);animation:sale .9s cubic-bezier(.2,.8,.2,1) forwards\}\
+.hero h1 .riga:nth-child(2) i\{animation-delay:.12s\}\
+.hero h1 .riga:nth-child(3) i\{animation-delay:.24s\}\
+@keyframes sale\{to\{transform:none\}\}\
+.sottotitolo\{font-size:21px;color:var(--grigio);margin:26px 0 34px;max-width:46ch;opacity:0;animation:appare .8s .6s forwards\}\
+.hero .azioni\{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:appare .8s .8s forwards\}\
+.scorciatoie\{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;opacity:0;animation:appare .8s 1s forwards\}\
+.scorciatoie a\{text-decoration:none;font-size:15px;font-weight:600;padding:9px 16px;border-radius:99px;background:#fff;border:1px solid var(--linea);transition:all .2s\}\
+.scorciatoie a:hover\{background:var(--inchiostro);color:#fff;border-color:var(--inchiostro)\}\
+@keyframes appare\{to\{opacity:1\}\}\
+\
+.browser\{background:#fff;border-radius:18px;box-shadow:0 40px 70px -30px rgba(15,23,56,.45);border:1px solid var(--linea);overflow:hidden;transform:rotate(2deg);animation:fluttua 6s ease-in-out infinite\}\
+@keyframes fluttua\{50%\{transform:rotate(2deg) translateY(-12px)\}\}\
+.browser .barra\{display:flex;gap:7px;padding:13px 16px;background:#EEF0F8;align-items:center\}\
+.browser .barra b\{width:11px;height:11px;border-radius:50%;background:#C9CEE0\}\
+.browser .barra em\{margin-left:12px;background:#fff;border-radius:99px;padding:3px 14px;font-size:13px;color:var(--grigio);font-style:normal;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap\}\
+.pagina\{padding:22px;min-height:330px\}\
+.pagina .blocco\{border-radius:10px;background:var(--carta);margin-bottom:14px;opacity:0;transform:scale(.9);animation:monta .6s forwards\}\
+.pagina .b1\{height:30px;width:55%;background:var(--inchiostro);animation-delay:1.0s\}\
+.pagina .b2\{height:120px;background:linear-gradient(120deg,var(--cobalto),#6D87FF);animation-delay:1.3s\}\
+.pagina .riga3\{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px\}\
+.pagina .riga3 .blocco\{height:70px;margin:0\}\
+.pagina .riga3 .blocco:nth-child(1)\{animation-delay:1.6s\}\
+.pagina .riga3 .blocco:nth-child(2)\{animation-delay:1.8s;background:var(--sole)\}\
+.pagina .riga3 .blocco:nth-child(3)\{animation-delay:2.0s\}\
+.pagina .b4\{height:16px;width:80%;animation-delay:2.2s\}\
+.pagina .b5\{height:16px;width:60%;animation-delay:2.35s\}\
+@keyframes monta\{to\{opacity:1;transform:none\}\}\
+\
+/* ============ NUMERI ============ */\
+.scura\{background:var(--inchiostro);color:#fff\}\
+.scura .intro\{color:#AEB6D6\}\
+.numeri\{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;margin-top:60px\}\
+.numero\{border-top:3px solid rgba(255,255,255,.25);padding-top:22px\}\
+.numero strong\{font-family:var(--titoli);font-size:clamp(50px,6vw,76px);font-weight:800;display:block;line-height:1\}\
+.numero p\{color:#AEB6D6;margin-top:12px;font-size:17px\}\
+.numero.primo\{border-top-color:var(--sole)\}\
+.numero.primo strong\{font-size:clamp(76px,10vw,128px);color:var(--sole)\}\
+.numero.primo p\{color:#fff;font-size:19px\}\
+.nota-fonti\{margin-top:38px;font-size:14px;color:#8F98BD;max-width:70ch\}\
+.nota-fonti a\{color:#AEB6D6\}\
+\
+/* ============ DEMO ============ */\
+.demo-grid\{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;margin-top:56px;align-items:start\}\
+.controlli label,.controlli .etichetta\{display:block;font-weight:600;margin:0 0 8px\}\
+.controlli input[type=text]\{width:100%;padding:15px 18px;border-radius:14px;border:2px solid var(--linea);font-size:18px;font-family:var(--testi);background:#fff\}\
+.controlli input[type=text]:focus\{border-color:var(--cobalto);outline:none\}\
+.gruppo\{margin-bottom:26px\}\
+.scelte\{display:flex;flex-wrap:wrap;gap:10px\}\
+.scelte button\{padding:11px 18px;border-radius:99px;border:2px solid var(--linea);background:#fff;font-size:16px;cursor:pointer;font-family:var(--testi);transition:all .2s\}\
+.scelte button:hover\{border-color:var(--cobalto)\}\
+.scelte button.on\{background:var(--inchiostro);color:#fff;border-color:var(--inchiostro)\}\
+.colori button\{width:42px;height:42px;padding:0;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--linea)\}\
+.colori button.on\{box-shadow:0 0 0 3px var(--inchiostro)\}\
+.nota-demo\{margin-top:6px;padding:18px 20px;background:#fff;border-left:4px solid var(--sole);border-radius:0 14px 14px 0;color:var(--grigio);font-size:16px\}\
+.nota-demo b\{color:var(--inchiostro)\}\
+.anteprima\{position:sticky;top:96px\}\
+.anteprima .browser\{transform:none;animation:none\}\
+.mini .hero-mini\{padding:42px 28px;background:#E4572E;color:#fff;transition:all .4s\}\
+.mini .hero-mini h3\{font-size:34px;font-weight:800;transition:all .4s\}\
+.mini .hero-mini p\{opacity:.9;margin:8px 0 18px;font-size:16px\}\
+.mini .hero-mini span\{display:inline-block;background:#fff;color:#111;padding:9px 18px;border-radius:99px;font-weight:600;font-size:15px;transition:all .4s\}\
+.mini .cose\{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:22px 28px\}\
+.mini .cose div\{background:var(--carta);border-radius:12px;padding:16px;font-size:15px;font-weight:600;transition:all .4s\}\
+.mini .cose div small\{display:block;font-weight:400;color:var(--grigio);margin-top:4px;font-size:13px\}\
+.mini .orari\{padding:0 28px 26px;color:var(--grigio);font-size:15px\}\
+/* stile elegante */\
+.mini.s-elegante .hero-mini\{text-align:center;padding:56px 28px\}\
+.mini.s-elegante .hero-mini h3\{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-style:italic;font-size:40px\}\
+.mini.s-elegante .hero-mini span\{border-radius:0;background:transparent;color:#fff;border:1px solid #fff\}\
+.mini.s-elegante .cose div\{background:#fff;border:1px solid var(--linea);border-radius:0;text-align:center\}\
+/* stile giocoso */\
+.mini.s-giocoso .hero-mini\{border-radius:0 0 44px 44px\}\
+.mini.s-giocoso .hero-mini h3\{font-size:40px\}\
+.mini.s-giocoso .hero-mini span\{box-shadow:4px 4px 0 #111;border:2px solid #111\}\
+.mini.s-giocoso .cose div\{border-radius:24px;transform:rotate(-1.5deg)\}\
+.mini.s-giocoso .cose div:nth-child(2)\{transform:rotate(1.5deg)\}\
+\
+/* ============ VANTAGGI ============ */\
+.cosa-grid\{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px;border-top:1px solid var(--linea)\}\
+.cosa\{padding:34px 30px 34px 0;border-bottom:1px solid var(--linea)\}\
+.cosa h3\{font-size:25px;margin-bottom:10px;font-weight:700\}\
+.cosa p\{color:var(--grigio);font-size:17px\}\
+.cosa .ico\{font-size:30px;display:block;margin-bottom:14px\}\
+.cosa.evidenza\{grid-column:1/-1;background:var(--cobalto);color:#fff;border-radius:24px;padding:38px;margin:0 0 14px;border:0\}\
+.cosa.evidenza p\{color:#DCE3FF;max-width:62ch\}\
+.cosa-grid:has(.evidenza)\{border-top:0\}\
+\
+/* ============ PASSI ============ */\
+.passi\{margin-top:60px;position:relative;padding-left:46px\}\
+.passi::before\{content:"";position:absolute;left:14px;top:6px;bottom:6px;width:3px;background:rgba(255,255,255,.18)\}\
+.passi .linea-viva\{position:absolute;left:14px;top:6px;width:3px;height:0;background:var(--sole)\}\
+.passo\{position:relative;margin-bottom:46px\}\
+.passo:last-child\{margin-bottom:0\}\
+.passo::before\{content:attr(data-n);position:absolute;left:-46px;top:0;width:32px;height:32px;border-radius:50%;background:var(--inchiostro);border:3px solid rgba(255,255,255,.3);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center;transition:all .3s\}\
+.passo.fatto::before\{background:var(--sole);border-color:var(--sole);color:var(--inchiostro)\}\
+.passo h3\{font-size:28px;font-weight:700\}\
+.passo p\{color:#AEB6D6;max-width:60ch;margin-top:6px\}\
+\
+/* ============ CONFRONTO ============ */\
+.confronto\{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:56px\}\
+.colonna\{border-radius:24px;padding:38px\}\
+.colonna.altri\{background:#E9ECF6\}\
+.colonna.io\{background:var(--cobalto);color:#fff\}\
+.colonna h3\{font-size:27px;margin-bottom:20px\}\
+.colonna ul\{list-style:none\}\
+.colonna li\{padding:11px 0 11px 34px;position:relative;border-top:1px solid rgba(15,23,56,.12)\}\
+.colonna.io li\{border-color:rgba(255,255,255,.25)\}\
+.colonna li::before\{position:absolute;left:0;top:11px;font-weight:700\}\
+.altri li::before\{content:"\uc0\u10005 ";color:#B23A48\}\
+.io li::before\{content:"\uc0\u10003 ";color:var(--sole)\}\
+\
+/* ============ OFFERTA ============ */\
+.offerta\{background:var(--sole);border-radius:32px;padding:64px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center\}\
+.offerta h2\{max-width:15ch\}\
+.offerta p\{margin-top:16px;max-width:52ch\}\
+.offerta .btn\{background:var(--inchiostro)\}\
+.offerta .btn:hover\{box-shadow:0 12px 24px -8px rgba(15,23,56,.5)\}\
+\
+/* ============ FAQ ============ */\
+.faq\{margin-top:50px;max-width:780px\}\
+details\{border-bottom:1px solid var(--linea);padding:22px 0\}\
+summary\{cursor:pointer;font-family:var(--titoli);font-size:23px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:20px\}\
+summary::-webkit-details-marker\{display:none\}\
+summary::after\{content:"+";font-size:30px;line-height:1;transition:transform .3s;color:var(--cobalto)\}\
+details[open] summary::after\{transform:rotate(45deg)\}\
+details p\{color:var(--grigio);margin-top:12px;max-width:62ch\}\
+\
+/* ============ CHI SONO ============ */\
+.chisono\{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center\}\
+.foto\{aspect-ratio:4/5;border-radius:28px;background:linear-gradient(160deg,var(--cobalto),var(--inchiostro));display:grid;place-items:center;color:#fff;text-align:center;padding:20px;font-size:16px;overflow:hidden;position:relative\}\
+.foto img\{position:absolute;inset:0;width:100%;height:100%;object-fit:cover\}\
+.chisono p\{color:#C9D0EC;margin-top:16px;max-width:54ch\}\
+.obiettivi\{margin-top:28px;display:grid;gap:14px\}\
+.obiettivi div\{background:rgba(255,255,255,.07);border-radius:16px;padding:16px 20px;color:#fff\}\
+.obiettivi b\{color:var(--sole)\}\
+\
+/* ============ CONTATTI ============ */\
+.contatti\{text-align:center;padding:120px 0\}\
+.contatti h2\{margin:0 auto;max-width:18ch\}\
+.contatti .intro\{margin:18px auto 34px\}\
+.contatti .azioni\{display:flex;gap:14px;justify-content:center;flex-wrap:wrap\}\
+footer\{border-top:1px solid var(--linea);padding:30px 0;color:var(--grigio);font-size:15px\}\
+footer .wrap\{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px\}\
+\
+/* ============ TELEFONO ============ */\
+@media (max-width:860px)\{\
+  html\{scroll-padding-top:128px\}\
+  body\{font-size:17px\} section\{padding:80px 0\}\
+  /* menu sempre visibile su telefono: una riga di pulsanti da scorrere */\
+  nav\{flex-wrap:wrap;height:auto;padding-top:10px\}\
+  .nav-cta\{display:inline-block;padding:9px 20px;font-size:15px\}\
+  nav ul\{order:3;width:100%;overflow-x:auto;gap:8px;padding:10px 0 12px;scrollbar-width:none\}\
+  nav ul::-webkit-scrollbar\{display:none\}\
+  nav ul li.cta\{display:none\}\
+  nav ul a\{white-space:nowrap;display:block;padding:8px 15px;border:1px solid var(--linea);border-radius:99px;background:#fff;font-size:15px;color:var(--inchiostro)\}\
+  nav ul a.attivo\{background:var(--inchiostro);color:#fff;border-color:var(--inchiostro)\}\
+  .scorciatoie\{display:none\}\
+  .hero-grid,.demo-grid,.confronto,.chisono,.offerta\{grid-template-columns:1fr\}\
+  .numeri,.cosa-grid\{grid-template-columns:1fr\}\
+  .anteprima\{position:static\}\
+  .offerta\{padding:38px 28px\}\
+  .browser\{transform:none\}\
+  @keyframes fluttua\{50%\{transform:translateY(-10px)\}\}\
+  .foto\{max-width:340px\}\
+  .mini .cose\{grid-template-columns:1fr\}\
+  .cosa.evidenza\{padding:28px\}\
+\}\
+@media (prefers-reduced-motion:reduce)\{\
+  *\{animation:none!important;transition:none!important;scroll-behavior:auto!important\}\
+  .hero h1 .riga i,.sottotitolo,.hero .azioni,.scorciatoie,.pagina .blocco\{opacity:1;transform:none\}\
+\}\
+</style>\
+</head>\
+<body>\
+<div id="progress"></div>\
+\
+<header>\
+  <nav class="wrap">\
+    <a href="#top" class="logo">SITI<span>AC</span></a>\
+    <a href="#contatti" class="btn nav-cta">Scrivimi</a>\
+    <ul>\
+      <li><a href="#come">Procedura</a></li>\
+      <li><a href="#vantaggi">Vantaggi</a></li>\
+      <li><a href="#faq">Domande</a></li>\
+      <li><a href="#chisono">Chi sono</a></li>\
+      <li class="cta"><a href="#contatti" class="btn" style="color:#fff;padding:10px 22px">Contattami</a></li>\
+    </ul>\
+  </nav>\
+</header>\
+\
+<main id="top">\
+\
+<section class="hero">\
+  <div class="wrap hero-grid">\
+    <div>\
+      <h1>\
+        <span class="riga"><i>Il tuo negozio</i></span>\
+        <span class="riga"><i>merita un sito</i></span>\
+        <span class="riga"><i>che lavora per te.</i></span>\
+      </h1>\
+      <p class="sottotitolo">Realizzo siti semplici, veloci e curati per le attivit\'e0 locali. Prima lo costruisco, poi decidi tu: paghi solo se ti convince.</p>\
+      <div class="azioni">\
+        <a href="#prova" class="btn">Guarda come sarebbe il tuo sito</a>\
+        <a href="#contatti" class="btn vuoto">Scrivimi</a>\
+      </div>\
+      <div class="scorciatoie">\
+        <a href="#come">Procedura</a>\
+        <a href="#vantaggi">Vantaggi</a>\
+        <a href="#faq">Domande</a>\
+        <a href="#chisono">Chi sono</a>\
+      </div>\
+    </div>\
+    <div class="browser" aria-hidden="true">\
+      <div class="barra"><b></b><b></b><b></b><em>iltuonegozio.it</em></div>\
+      <div class="pagina">\
+        <div class="blocco b1"></div>\
+        <div class="blocco b2"></div>\
+        <div class="riga3"><div class="blocco"></div><div class="blocco"></div><div class="blocco"></div></div>\
+        <div class="blocco b4"></div>\
+        <div class="blocco b5"></div>\
+      </div>\
+    </div>\
+  </div>\
+</section>\
+\
+<section class="scura" id="perche">\
+  <div class="wrap">\
+    <h2>I tuoi clienti ti cercano online prima di venire da te.</h2>\
+    <p class="intro">Se non ti trovano, o se il sito non \'e8 curato, vanno da chi lo \'e8.</p>\
+    <div class="numeri">\
+      <div class="numero primo"><strong><span class="conta" data-a="75">0</span>%</strong><p>dei consumatori giudica l\'92affidabilit\'e0 di un\'92azienda dal design e dall\'92aspetto del suo sito web.</p></div>\
+      <div class="numero"><strong><span class="conta" data-a="7">0</span> su 10</strong><p>cerca informazioni online prima di scegliere un prodotto o un servizio.</p></div>\
+      <div class="numero"><strong>quasi <span class="conta" data-a="9">0</span> su 10</strong><p>fa ricerche sul web prima di andare in un negozio fisico (86,7%).</p></div>\
+    </div>\
+    <p class="nota-fonti">Fonti: Stanford Web Credibility Research (<a href="https://www.madeforweb.co.uk/blog/75-of-consumers-judge-a-companys-credibility-by-its-website" target="_blank" rel="noopener">via Made for Web</a>); dati aggregati di settore riportati da <a href="https://sitiwebaziendali.it/il-70-dei-consumatori-cerca-online/" target="_blank" rel="noopener">Siti Web Aziendali</a>.</p>\
+  </div>\
+</section>\
+\
+<section id="prova">\
+  <div class="wrap">\
+    <h2>Prova: scrivi il nome del tuo negozio.</h2>\
+    <p class="intro">In pochi secondi vedi un esempio di come potrebbe essere il tuo sito.</p>\
+    <div class="demo-grid">\
+      <div class="controlli">\
+        <div class="gruppo">\
+          <label for="nome">Nome della tua attivit\'e0</label>\
+          <input type="text" id="nome" value="Bar Centrale" maxlength="28" autocomplete="off">\
+        </div>\
+        <div class="gruppo">\
+          <span class="etichetta">Che attivit\'e0 hai?</span>\
+          <div class="scelte" id="tipi">\
+            <button class="on" data-t="bar">Bar</button>\
+            <button data-t="ristorante">Ristorante</button>\
+            <button data-t="parrucchiere">Parrucchiere</button>\
+            <button data-t="officina">Officina</button>\
+            <button data-t="negozio">Negozio</button>\
+          </div>\
+        </div>\
+        <div class="gruppo">\
+          <span class="etichetta">Che stile ti piace?</span>\
+          <div class="scelte" id="stili">\
+            <button class="on" data-s="moderno">Moderno</button>\
+            <button data-s="elegante">Elegante</button>\
+            <button data-s="giocoso">Giocoso</button>\
+          </div>\
+        </div>\
+        <div class="gruppo">\
+          <span class="etichetta">Colore principale</span>\
+          <div class="scelte colori" id="colori">\
+            <button class="on" style="background:#E4572E" data-c="#E4572E" aria-label="Arancione"></button>\
+            <button style="background:#2B50F5" data-c="#2B50F5" aria-label="Blu"></button>\
+            <button style="background:#1F8A5B" data-c="#1F8A5B" aria-label="Verde"></button>\
+            <button style="background:#8E3FD1" data-c="#8E3FD1" aria-label="Viola"></button>\
+            <button style="background:#14192E" data-c="#14192E" aria-label="Nero"></button>\
+          </div>\
+        </div>\
+        <p class="nota-demo"><b>Questo \'e8 solo un assaggio.</b> Ogni sito che faccio \'e8 diverso dagli altri: struttura, colori, caratteri e stile cambiano in base alla tua attivit\'e0 e a quello che mi chiedi. Non uso modelli uguali per tutti.</p>\
+      </div>\
+      <div class="anteprima">\
+        <div class="browser mini" id="mini">\
+          <div class="barra"><b></b><b></b><b></b><em id="url">barcentrale.it</em></div>\
+          <div class="hero-mini" id="heroMini">\
+            <h3 id="mTitolo">Bar Centrale</h3>\
+            <p id="mSotto">Il caff\'e8 giusto, ogni mattina.</p>\
+            <span id="mBtn">Vieni a trovarci</span>\
+          </div>\
+          <div class="cose" id="mCose"></div>\
+          <div class="orari" id="mOrari">Aperti tutti i giorni \'b7 Via Roma 1</div>\
+        </div>\
+      </div>\
+    </div>\
+  </div>\
+</section>\
+\
+<section id="vantaggi" style="padding-top:0">\
+  <div class="wrap">\
+    <h2>Cosa c\'92\'e8 dentro il tuo sito.</h2>\
+    <div class="cosa-grid">\
+      <div class="cosa evidenza"><span class="ico">\uc0\u55356 \u57256 </span><h3>Su misura per te</h3><p>Dimmi come lo immagini: colori, stile, idee. Puoi mandarmi anche siti di altri che ti piacciono e io li uso come ispirazione. Il tuo sito parte da quello che vuoi tu.</p></div>\
+      <div class="cosa"><span class="ico">\uc0\u55357 \u56561 </span><h3>Perfetto sul telefono</h3><p>La maggior parte dei clienti ti cerca dallo smartphone. Il sito si adatta a ogni schermo.</p></div>\
+      <div class="cosa"><span class="ico">\uc0\u55357 \u56525 </span><h3>Mappa, orari, contatti</h3><p>Chi ti cerca trova subito dove sei, quando apri e come chiamarti.</p></div>\
+      <div class="cosa"><span class="ico">\uc0\u9889 </span><h3>Veloce</h3><p>Si apre in un attimo. Nessuno aspetta, nessuno se ne va.</p></div>\
+      <div class="cosa"><span class="ico">\uc0\u55357 \u56590 </span><h3>Pronto per Google</h3><p>Impostato in modo che le persone della tua zona possano trovarti pi\'f9 facilmente.</p></div>\
+      <div class="cosa"><span class="ico">\uc0\u55357 \u56492 </span><h3>Un contatto diretto</h3><p>Pulsanti per chiamare o scrivere su WhatsApp con un solo tocco.</p></div>\
+    </div>\
+  </div>\
+</section>\
+\
+<section class="scura" id="come">\
+  <div class="wrap">\
+    <h2>Dal primo messaggio al sito online.</h2>\
+    <p class="intro">Cinque passi, nessuna complicazione tecnica per te.</p>\
+    <div class="passi" id="passi">\
+      <div class="linea-viva" id="lineaViva"></div>\
+      <div class="passo" data-n="1"><h3>Ci parliamo</h3><p>Mi racconti la tua attivit\'e0 e cosa vuoi far sapere ai clienti. Puoi dirmi qualsiasi dettaglio: colori che ti piacciono, siti a cui ti ispiri, cosa vuoi e cosa no.</p></div>\
+      <div class="passo" data-n="2"><h3>Preparo il tuo sito</h3><p>Lo costruisco completo e te lo faccio vedere online. In questa fase non ti chiedo nulla.</p></div>\
+      <div class="passo" data-n="3"><h3>Sistemiamo i dettagli</h3><p>Cambiamo testi, colori e foto finch\'e9 non \'e8 come lo volevi.</p></div>\
+      <div class="passo" data-n="4"><h3>Decidi se tenerlo</h3><p>Se non ti convince, non devi niente: ti chiedo solo di lasciarmi una recensione sincera su com\'92\'e8 andata e di poter mostrare il sito ad altri clienti. Se ti piace, ci mettiamo d\'92accordo sul prezzo.</p></div>\
+      <div class="passo" data-n="5"><h3>Il sito \'e8 tuo</h3><p>Se lo tieni, il link \'e8 tuo. Non ti chiedo nessun tuo dato personale.</p></div>\
+    </div>\
+  </div>\
+</section>\
+\
+<section id="perche-me">\
+  <div class="wrap">\
+    <h2>Perch\'e9 scegliere SITIAC.</h2>\
+    <div class="confronto">\
+      <div class="colonna altri">\
+        <h3>Costruirlo da solo o con un modello</h3>\
+        <ul>\
+          <li>Sito uguale a mille altri</li>\
+          <li>Ore perse a capire come funziona</li>\
+          <li>Abbonamenti mensili che crescono</li>\
+          <li>Nessuno a cui chiedere aiuto</li>\
+        </ul>\
+      </div>\
+      <div class="colonna io">\
+        <h3>Con SITIAC</h3>\
+        <ul>\
+          <li>Sito pensato per la tua attivit\'e0</li>\
+          <li>Faccio tutto io, tu approvi</li>\
+          <li>Paghi solo se, a lavoro finito, ti convince</li>\
+          <li>Parli direttamente con chi lo ha creato</li>\
+        </ul>\
+      </div>\
+    </div>\
+  </div>\
+</section>\
+\
+<section style="padding-top:0">\
+  <div class="wrap">\
+    <div class="offerta">\
+      <div>\
+        <h2>Non ti costa niente provarlo.</h2>\
+        <p>Realizzo il tuo sito senza chiederti soldi. Il pagamento arriva solo dopo, se lo hai visto finito e decidi di volerlo. Se non fa per te, non devi niente.</p>\
+      </div>\
+      <div><a href="#contatti" class="btn">Voglio vedere il mio sito</a></div>\
+    </div>\
+  </div>\
+</section>\
+\
+<section id="faq" style="padding-top:20px">\
+  <div class="wrap">\
+    <h2>Domande che mi fanno di solito.</h2>\
+    <div class="faq">\
+      <details><summary>Devo saperne di tecnologia?</summary><p>No. Ti serve solo dirmi cosa fai e mandarmi qualche foto. Al resto penso io.</p></details>\
+      <details><summary>Quanto tempo ci vuole?</summary><p>Dipende dall\'92attivit\'e0 e da quanto velocemente ci sentiamo, ma in genere il sito \'e8 pronto da vedere in pochi giorni.</p></details>\
+      <details><summary>Il sito sar\'e0 davvero mio?</summary><p>S\'ec. Se decidi di tenerlo, ricevi tutto ci\'f2 che serve per gestirlo o farlo modificare in futuro.</p></details>\
+      <details><summary>E se voglio cambiare qualcosa dopo?</summary><p>Le piccole modifiche future, fino a 5, sono gratuite. Scrivimi e le sistemo.</p></details>\
+      <details><summary>Davvero pago solo se dopo aver visto il sito completo decido di comprarlo?</summary><p>S\'ec. Ti preparo il sito completo, lo guardi con calma e solo se ti convince ci mettiamo d\'92accordo sul prezzo. Se non ti convince, non paghi niente: ti chiedo solo una recensione sincera e di poter mostrare il sito ad altri clienti.</p></details>\
+    </div>\
+  </div>\
+</section>\
+\
+<section class="scura" id="chisono">\
+  <div class="wrap chisono">\
+    <div class="foto">\
+      <span>Qui andr\'e0 la tua foto</span>\
+      <img src="alessandro.jpg" alt="Alessandro Cortellezzi" onerror="this.remove()">\
+    </div>\
+    <div>\
+      <h2>Ciao, sono Alessandro.</h2>\
+      <p>Ho quasi 18 anni e in questo periodo vivo in America per un anno all\'92estero. Da qui ho deciso di unire la mia passione per la programmazione a qualcosa di utile per chi ha un\'92attivit\'e0 vicino a casa.</p>\
+      <p>SITIAC nasce cos\'ec: siti per piccole attivit\'e0 della provincia di Varese e non solo, fatti con cura e senza complicazioni.</p>\
+      <div class="obiettivi">\
+        <div><b>Obiettivo 1.</b> Aiutare le attivit\'e0 locali a farsi trovare online.</div>\
+        <div><b>Obiettivo 2.</b> Costruire un portfolio di siti veri con clienti soddisfatti.</div>\
+        <div><b>Obiettivo 3.</b> Imparare, fare esperienza e sviluppare competenze che mi saranno utili in futuro.</div>\
+      </div>\
+    </div>\
+  </div>\
+</section>\
+\
+<section class="contatti" id="contatti">\
+  <div class="wrap">\
+    <h2>Parliamo del tuo sito.</h2>\
+    <p class="intro">Scrivimi due righe sulla tua attivit\'e0. Ti rispondo io, di persona.</p>\
+    <div class="azioni">\
+      <a href="https://wa.me/393880929954" class="btn giallo" target="_blank" rel="noopener">Scrivimi su WhatsApp</a>\
+      <a href="mailto:alessandro.cortellezzi@gmail.com" class="btn vuoto">Scrivimi una mail</a>\
+    </div>\
+  </div>\
+</section>\
+\
+</main>\
+\
+<footer>\
+  <div class="wrap">\
+    <span>\'a9 <span id="anno"></span> SITIAC \'b7 Alessandro Cortellezzi</span>\
+    <span>alessandro.cortellezzi@gmail.com</span>\
+  </div>\
+</footer>\
+\
+<script>\
+const barra = document.getElementById('progress');\
+const link = [...document.querySelectorAll('nav ul a:not(.btn)')];\
+const sezioni = link.map(a => document.querySelector(a.getAttribute('href')));\
+function alloScroll()\{\
+  const alto = document.documentElement.scrollHeight - innerHeight;\
+  barra.style.width = (scrollY / alto * 100) + '%';\
+  let attivo = -1;\
+  sezioni.forEach((s,i)=>\{ if(s && s.getBoundingClientRect().top < 160) attivo = i; \});\
+  link.forEach((a,i)=>a.classList.toggle('attivo', i===attivo));\
+  aggiornaPassi();\
+\}\
+addEventListener('scroll', alloScroll, \{passive:true\});\
+\
+const osserva = new IntersectionObserver(es=>\{\
+  es.forEach(e=>\{\
+    if(!e.isIntersecting) return;\
+    const el = e.target, fine = +el.dataset.a, t0 = performance.now();\
+    (function giro(t)\{\
+      const p = Math.min((t-t0)/1400,1);\
+      el.textContent = Math.round(fine * (1-Math.pow(1-p,3)));\
+      if(p<1) requestAnimationFrame(giro);\
+    \})(t0);\
+    osserva.unobserve(el);\
+  \});\
+\},\{threshold:.6\});\
+document.querySelectorAll('.conta').forEach(el=>osserva.observe(el));\
+\
+const passi = [...document.querySelectorAll('.passo')];\
+const contenitore = document.getElementById('passi');\
+const viva = document.getElementById('lineaViva');\
+function aggiornaPassi()\{\
+  const r = contenitore.getBoundingClientRect();\
+  const meta = innerHeight * .6;\
+  viva.style.height = Math.max(0, Math.min(r.height-12, meta - r.top)) + 'px';\
+  passi.forEach(p => p.classList.toggle('fatto', p.getBoundingClientRect().top < meta));\
+\}\
+\
+/* ============ DEMO ============ */\
+const contenuti = \{\
+  bar:\{sotto:'Il caff\'e8 giusto, ogni mattina.',btn:'Vieni a trovarci',cose:[['Colazioni','Dolci freschi'],['Aperitivi','Dalle 18:00'],['Eventi','Musica dal vivo']],orari:'Aperti tutti i giorni \'b7 Via Roma 1'\},\
+  ristorante:\{sotto:'Cucina di casa, tavoli per tutti.',btn:'Prenota un tavolo',cose:[['Menu','Piatti del giorno'],['Cantina','Vini del territorio'],['Eventi','Cene e feste']],orari:'Pranzo e cena \'b7 Chiuso il luned\'ec'\},\
+  parrucchiere:\{sotto:'Il taglio che ti somiglia.',btn:'Prenota un appuntamento',cose:[['Taglio','Donna e uomo'],['Colore','Sfumature su misura'],['Trattamenti','Cura dei capelli']],orari:'Marted\'ec\'96Sabato \'b7 Via Roma 1'\},\
+  officina:\{sotto:'La tua auto in mani sicure.',btn:'Richiedi un preventivo',cose:[['Tagliando','Rapido e chiaro'],['Gomme','Cambio stagionale'],['Diagnosi','Controllo completo']],orari:'Luned\'ec\'96Venerd\'ec \'b7 Via Roma 1'\},\
+  negozio:\{sotto:'Scelto con cura, per te.',btn:'Scopri i prodotti',cose:[['Novit\'e0','Appena arrivati'],['Offerte','Del mese'],['Idee regalo','Per ogni occasione']],orari:'Luned\'ec\'96Sabato \'b7 Via Roma 1'\}\
+\};\
+let tipo='bar';\
+const $ = id => document.getElementById(id);\
+function disegna()\{\
+  const nome = $('nome').value.trim() || 'La tua attivit\'e0';\
+  const c = contenuti[tipo];\
+  $('mTitolo').textContent = nome;\
+  $('mSotto').textContent = c.sotto;\
+  $('mBtn').textContent = c.btn;\
+  $('mOrari').textContent = c.orari;\
+  $('mCose').innerHTML = c.cose.map(x=>`<div>$\{x[0]\}<small>$\{x[1]\}</small></div>`).join('');\
+  const url = nome.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]/g,'');\
+  $('url').textContent = (url || 'iltuonegozio') + '.it';\
+\}\
+function scegli(contenitoreId, fn)\{\
+  $(contenitoreId).addEventListener('click', e=>\{\
+    const b = e.target.closest('button'); if(!b) return;\
+    [...$(contenitoreId).children].forEach(x=>x.classList.toggle('on', x===b));\
+    fn(b);\
+  \});\
+\}\
+$('nome').addEventListener('input', disegna);\
+scegli('tipi', b=>\{ tipo=b.dataset.t; disegna(); \});\
+scegli('stili', b=>\{ $('mini').className = 'browser mini' + (b.dataset.s==='moderno' ? '' : ' s-'+b.dataset.s); \});\
+scegli('colori', b=>\{ $('heroMini').style.background = b.dataset.c; \});\
+$('heroMini').style.background = '#E4572E';\
+disegna();\
+\
+$('anno').textContent = new Date().getFullYear();\
+alloScroll();\
+</script>\
+</body>\
+</html>\
+}
